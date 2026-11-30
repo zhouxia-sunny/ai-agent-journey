@@ -136,3 +136,59 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ---------------------------------
+# Python 忽略规则 (追加部分)
+# ---------------------------------
+
+# 字节码/编译缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境 (根据你常用的命名选择)
+venv/
+.env/
+.venv/
+env/
+ENV/
+
+# 分发/打包产物
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Jupyter Notebook 检查点
+.ipynb_checkpoints
+
+# 本地环境变量与密钥 (重要！防止泄露 API Key)
+.env
+.env.local
+*.secret
+
+# IDE 配置 (如果之前没加 VSCode/PyCharm 规则，建议补上)
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统垃圾文件
+.DS_Store
+Thumbs.db
+
