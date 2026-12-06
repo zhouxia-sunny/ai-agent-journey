@@ -35,14 +35,14 @@
 #
 # s2 = {"A", "B", "C", "D", "E", "X", "Y"}
 # s3 = {"C", "E", "Y", "Z"}
-# # difference() : 求两个集合的差集 (存在于第一个集合, 但不存在于第二个集合)
+# # difference() : 求两个集合的差集 (存在于第一个集合, 但不存在于第二个集合)-
 # print(s2.difference(s3))
 # print(s3.difference(s2))
 #
-# # union() : 求两个集合的并集
+# # union() : 求两个集合的并集 |
 # print(s2.union(s3))
 #
-# # intersection() : 求两个集合的交集
+# # intersection() : 求两个集合的交集&
 # print(s2.intersection(s3))
 
 
@@ -61,41 +61,22 @@ french_set = {"许木", "王卓", "十三", "虎咆", "姜老道", "天运子", 
 art_set = { "遁天", "天运子", "韩立", "虎咆", "姜老道", "紫灵"}
 
 # 1. 找出同时选修了 法语 和 艺术 的学生  french_set  art_set
-# 方式一:
-fa_set = french_set.intersection(art_set)
-print(f"同时选修了 法语 和 艺术 的学生: {fa_set}")
-
-# 方式二: & --> 交集
-fa_set2 = french_set & art_set
-print(f"同时选修了 法语 和 艺术 的学生: {fa_set2}")
-
+# fa_intersection_set=french_set.intersection(art_set)
+fa_intersection_set=french_set&art_set
+print(f"同时选修了 法语 和 艺术 的学生: {fa_intersection_set}")
 # 2. 找出同时选修了所有四门课程的学生
-all_set = football_set & basketball_set & french_set & art_set
-print(f"同时选修了所有四门课程的学生: {all_set}")
-
+all_intersection_set=football_set&basketball_set&french_set&art_set
+print(f"同时选修了所有四门课程的学生: {all_intersection_set}")
 # 3. 找出选修了足球, 但是没有选修篮球的学生 - 差集
-# 方式一:
-fb_set = football_set.difference(basketball_set)
-print(f"选修了足球, 但是没有选修篮球的学生: {fb_set}")
-
-# 方式二: - ---> 差集
-fb_set2 = football_set - basketball_set
-print(f"选修了足球, 但是没有选修篮球的学生: {fb_set2}")
-
-# 方式三: 集合推导式 ---> 快速构建集合, 语法: {要往集合中添加的数据 for s in set1 if 条件}
-fb_set3 = {s for s in football_set if s not in basketball_set}
-print(f"选修了足球, 但是没有选修篮球的学生: {fb_set3}")
-
+# sb_difference_set=football_set.difference(basketball_set)
+sb_difference_set=football_set-basketball_set
+print(f"选修了足球, 但是没有选修篮球的学生: {sb_difference_set}")
 # 4. 统计每一个学生选修的课程数量
-# 4.1 获取到学生名单 -- 并集 (|)
-# all_set = football_set.union(basketball_set).union(french_set).union(art_set)
-all_set = football_set | basketball_set | french_set | art_set
+all_students=football_set | basketball_set | french_set | art_set
+all_students_grads=[*football_set ,* basketball_set,* french_set ,*art_set]
+for student in all_students:
+    print(f"{student} 选修了 {all_students_grads.count(student)} 门课程")
 
-# 4.2 获取每一个学生选修的课程数量
-all_list = [*football_set, *basketball_set, *french_set, *art_set]
-
-for s in all_set:
-    print(f"{s} 选修了 {all_list.count(s)} 课程")
 
 
 

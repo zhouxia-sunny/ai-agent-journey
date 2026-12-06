@@ -1,7 +1,6 @@
 # 元组基本操作 - tuple ---> 元素可以重复, 有序, 不可修改
 # 定义
-# t1 = (80, 95, 78, 50, 76, 80, 85, 20)
-#
+t1 = (80, 95, 78, 50, 76, 80, 85, 20)
 # print(t1)
 # print(type(t1))
 #
@@ -14,10 +13,10 @@
 #
 # # count() 统计元素的个数
 # print(t1.count(80))
-#
-# # index() 获取元素的索引(第一个元素的位置)
+
+# index() 获取元素的索引(第一个元素的位置)
 # print(t1.index(80))
-#
+
 # # 注意点: 如果定义单元素的元组, 单个元素之后需要加上逗号, 比如 (100,)
 # t2 = ()
 # print(t2)
@@ -99,54 +98,74 @@ students = (
     ("S009", "许木", 86, 89, 98),
     ("S010", "遁天", 66, 59, 72)
 )
+# print("学号  姓名  语文  数学  英语  总分  平均分")
+# # 1.计算每个学生的总分、各科平均分，然后一并输出出来。
+# for student in students:
+#     score=student[2:]
+#     print(f"{student[0]}  {student[1]}  {student[2]}  {student[3]}  {student[4]}  {sum(student[2:])} {sum(score)/len(score):.1f}")
+# # 2.统计各科成绩的最低分、最高分、平均分，并输出。
+# chineses=[s[2] for s in students]
+# maths=[s[3] for s in students]
+# english=[s[4] for s in students]
+# print(chineses)
+# print(maths)
+# print(english)
+# print(f"语文 最低分：{min(chineses)} 最高分：{max(chineses)} 平均分：{sum(chineses) / len(chineses):.1f}")
+# print(f"数学 最低分：{min(maths)} 最高分：{max(maths)} 平均分：{sum(maths) / len(maths):.1f}")
+# print(f"英语 最低分：{min(english)} 最高分：{max(english)} 平均分：{sum(english) / len(english):.1f}")
+# 3.查找成绩优秀（平均分大于90）的学生，并输出。
+# good_students=[s for s in students if (sum(s[2:])/len(s[2:]))>90]
+# print("学号  姓名  语文  数学  英语  总分  平均分")
+# for student in good_students:
+#     score=student[2:]
+#     print(f"{student[0]}  {student[1]}  {student[2]}  {student[3]}  {student[4]}  {sum(student[2:])} {sum(score)/len(score):.1f}")
 
-
-# 1. 计算每个学生的总分、各科平均分，然后一并输出出来。 ---> {avg:.1f} ---> 保留1位小数 .
-print("学号\t\t姓名\t\t语文\t\t数学\t\t英语\t\t总分\t\t平均分")
-# 方式一:
-# for s in students: # ("S001", "王林", 85, 92, 78)
-#     total = s[2] + s[3] + s[4]
+# # 1. 计算每个学生的总分、各科平均分，然后一并输出出来。 ---> {avg:.1f} ---> 保留1位小数 .
+# print("学号\t\t姓名\t\t语文\t\t数学\t\t英语\t\t总分\t\t平均分")
+# # 方式一:
+# # for s in students: # ("S001", "王林", 85, 92, 78)
+# #     total = s[2] + s[3] + s[4]
+# #     avg = total / 3
+# #     print(f"{s[0]} \t {s[1]} \t {s[2]} \t {s[3]} \t {s[4]} \t {total} \t {avg:.1f}")
+#
+# # 方式二: 元组解包
+# for id,name,chinese,math,english in students:
+#     total = chinese + math + english
 #     avg = total / 3
-#     print(f"{s[0]} \t {s[1]} \t {s[2]} \t {s[3]} \t {s[4]} \t {total} \t {avg:.1f}")
+#     print(f"{id} \t {name} \t {chinese} \t {math} \t {english} \t {total} \t {avg:.1f}")
+#
+# print()
+#
 
-# 方式二: 元组解包
-for id,name,chinese,math,english in students:
-    total = chinese + math + english
-    avg = total / 3
-    print(f"{id} \t {name} \t {chinese} \t {math} \t {english} \t {total} \t {avg:.1f}")
-
-print()
-
-
-# 2. 统计各科成绩的最低分、最高分、平均分，并输出。
-# 2.1 获取到各科的成绩列表
-chinese_scores = [s[2] for s in students]
-math_scores = [s[3] for s in students]
-english_scores = [s[4] for s in students]
-
-# 2.2 统计各科成绩的最低分、最高分、平均分，并输出。
-print(f"语文最低分: {min(chinese_scores)}, 最高分:  {max(chinese_scores)}, 平均分: {sum(chinese_scores)/len(chinese_scores)}")
-print(f"数学最低分: {min(math_scores)}, 最高分:  {max(math_scores)}, 平均分: {sum(math_scores)/len(math_scores)}")
-print(f"英语最低分: {min(english_scores)}, 最高分:  {max(english_scores)}, 平均分: {sum(english_scores)/len(english_scores)}")
-
-print()
-
-
-# 3. 查找成绩优秀（平均分大于90）的学生，并输出。
-print("优秀学生(平均分 > 90)名单如下: ")
-# 方式一:
-# for s in students:
-#     total = s[2] + s[3] + s[4]
+# # 2. 统计各科成绩的最低分、最高分、平均分，并输出。
+# # 2.1 获取到各科的成绩列表
+# chinese_scores = [s[2] for s in students]
+# math_scores = [s[3] for s in students]
+# english_scores = [s[4] for s in students]
+#
+# # 2.2 统计各科成绩的最低分、最高分、平均分，并输出。
+# print(f"语文最低分: {min(chinese_scores)}, 最高分:  {max(chinese_scores)}, 平均分: {sum(chinese_scores)/len(chinese_scores)}")
+# print(f"数学最低分: {min(math_scores)}, 最高分:  {max(math_scores)}, 平均分: {sum(math_scores)/len(math_scores)}")
+# print(f"英语最低分: {min(english_scores)}, 最高分:  {max(english_scores)}, 平均分: {sum(english_scores)/len(english_scores)}")
+#
+# print()
+#
+#
+# # 3. 查找成绩优秀（平均分大于90）的学生，并输出。
+# print("优秀学生(平均分 > 90)名单如下: ")
+# # 方式一:
+# # for s in students:
+# #     total = s[2] + s[3] + s[4]
+# #     avg = total / 3
+# #     if avg > 90: # 优秀学生
+# #         print(f"学号: {s[0]}, 姓名: {s[1]}, 平均分: {avg:.1f}")
+#
+# # 方式二: 元组解包
+# for id,name,chinese,math,english in students:
+#     total = chinese + math + english
 #     avg = total / 3
 #     if avg > 90: # 优秀学生
-#         print(f"学号: {s[0]}, 姓名: {s[1]}, 平均分: {avg:.1f}")
-
-# 方式二: 元组解包
-for id,name,chinese,math,english in students:
-    total = chinese + math + english
-    avg = total / 3
-    if avg > 90: # 优秀学生
-        print(f"学号: {id}, 姓名: {name}, 平均分: {avg:.1f}")
+#         print(f"学号: {id}, 姓名: {name}, 平均分: {avg:.1f}")
 
 
 
