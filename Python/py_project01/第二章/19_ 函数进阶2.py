@@ -86,24 +86,8 @@ jc(1) = 1
 # ① if 5000 <= coupon <= total_cost 比较对象写错——应是【商品总金额>=5000】才可用券，且券额<=商品总金额
 # ② return 前漏加运费 express
 # ③ 建议：第二版积分抵扣门槛按【商品总金额(券前)】判断更贴题意，当前用的是券后金额
-# def calc_order_cost(*args:tuple[str,float,int],coupon=0,score=0,express=0.0)->int:
-#     """
-#     计算订单的总金额
-#     :param args: 商品信息（商品名、价格、数量） ----> 如: ("鼠标", 188, 2) ("键盘", 388, 1)
-#     :param coupon: 优惠券
-#     :param score: 积分
-#     :param express: 运费
-#     :return: 订单的总金额
-#     """
-#     total_price=[oder[1]*oder[2] for oder in args]
-#     total_cost=sum(total_price)
-#     if 5000 <= coupon <= total_cost:
-#         total_cost-=coupon
-#     score_cost=score//100
-#     if total_cost>=5000 and score_cost<=total_cost:
-#         total_cost -= score_cost
-#     return total_cost
-# print(calc_order_cost(("鼠标", 188, 2),("键盘", 388, 1),("手机", 4999, 1), coupon=10, score=4000, express=9.9))
+# 【AI复核 12-09】✓ 修正版复核通过：券门槛/积分整百抵扣/运费均正确，bug版已清理。③建议项未采纳属可选不扣分。
+
 
 # def calc_order_cost(*args, coupon=0, score=0, express=0.0):
 #     """

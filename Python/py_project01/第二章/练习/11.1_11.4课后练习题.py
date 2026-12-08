@@ -54,7 +54,7 @@
 
 # # 11.4 定义一个函数：根据传入的三角形三个边的边长，判定三角形的类型（等边、等腰、普通，或者不能构成三角形）。
 # def types_triangles(edge1:float, edge2:float, edge3:float):
-#     if edge1+edge2<edge3 or edge1+edge3<edge2 or edge2+edge3<edge1:
+#     if edge1+edge2<=edge3 or edge1+edge3<=edge2 or edge2+edge3<=edge1:
 #         print("不能构成三角形")
 #     elif edge1==edge2==edge3:
 #         print("等边三角形")
@@ -81,3 +81,5 @@
 #     else:
 #         print("普通三角形")
 # 另（规范非错误）：11.2 的参数名 str 会遮蔽内置类型，建议改名 s——与之前 list 同理
+
+# 【AI复核 12-09】✓ 11.4重做通过：<= 边界已修正，与正确答案一致，此题闭环。
