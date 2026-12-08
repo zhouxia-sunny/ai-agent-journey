@@ -20,15 +20,15 @@
 
 
 # 函数2: 计算长方形的面积 -- 长, 宽
-# def rectangle_area(l,w):
-#     """
-#     根据长方形的长度和宽度, 计算长方形的面积
-#     :param l: 长度
-#     :param w: 宽度
-#     :return: 长方形的面积
-#     """
-#     area = l * w
-#     return area
+def rectangle_area(l,w):
+    """
+    根据长方形的长度和宽度, 计算长方形的面积
+    :param l: 长度
+    :param w: 宽度
+    :return: 长方形的面积
+    """
+    area = l * w
+    return area
 #
 # # help(rectangle_area)
 # print(rectangle_area(20, 10))
