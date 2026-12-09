@@ -22,14 +22,14 @@
 
 # # 11.2定义一个函数，用于判断一个字符串是否是回文串，返回bool值。
 # # •把字符串反转，如果和原字符串相同，就是回文串。（如："level"，"radar"，"黄山落叶松叶落山黄"）
-# def is_palindrome(str:str)->bool:
+# def is_palindrome(s:str)->bool:
 #     """
 #     判断一个字符串是否是回文串
-#     :param str: 字符串
+#     :param s: 字符串
 #     :return: 是否是回文字
 #     """
-#     for i in range((len(str)//2)+1):
-#         if str[i] != str[-i-1]:
+#     for i in range((len(s)//2)+1):
+#         if s[i] != s[-i-1]:
 #             return False
 #     return True
 # palindrome_str=input("请输入一个字符串:")

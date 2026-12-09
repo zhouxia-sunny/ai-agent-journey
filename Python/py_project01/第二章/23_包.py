@@ -37,11 +37,14 @@ log1()
 
 
 # 2. 导入包两种路径
-# 相对路径: 从当前文件所在目录开始查找
-from utils.my_fun import log_separator1, log_separator3
+# 相对路径: 从当前文件所在目录开始查找,不能用于直接运行的入口脚本,
+# 当模块被‌导入‌时，其 __name__ 属性是完整的路径（如 utils.my_fun），Python 知道它属于哪个包，因此能解析 . 和 ..。
+# 当模块被‌直接运行‌时（作为入口脚本），其 __name__ 属性被设置为 "__main__"。此时，Python 认为它是一个独立的顶级脚本，而不是某个包的一部分，因此它没有“父包”的概念，无法解析相对路径。
+from .utils.my_fun import log_separator1, log_separator3
+log_separator1()
 
-# 绝对路径: 从项目的根目录下开始查找
-from 第二章.utils.my_fun import log_separator1, log_separator3
+# 绝对路径: 直接使用包名导入,推荐使用绝对路径
+from utils.my_fun import log_separator1, log_separator3
 
 log_separator1()
 log_separator3()
