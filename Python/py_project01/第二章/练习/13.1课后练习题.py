@@ -217,6 +217,7 @@
 #         book_id = input("请输入要借阅的图书编号")
 #         if book_id not in self.books:
 #             print("借阅失败，图书编号不存在！")
+#             return
 #         self.__current_member.borrow_book(self.books[book_id])
 #
 #     def return_book(self):
@@ -228,6 +229,7 @@
 #         book_id = input("请输入要还的图书编号")
 #         if book_id not in self.books:
 #             print("还书失败，图书编号不存在！")
+#             return
 #         self.__current_member.return_book(self.books[book_id])
 #
 #     def show_books(self):
@@ -272,3 +274,19 @@
 #     lib = LibrarySystem()
 #     lib.run()
 
+
+
+# ==================== 【AI批改 12-10｜13.1 边界bug：编号不存在时缺return】 ====================
+# 借书 borrow_book() 与还书 return_book() 中：
+#   if book_id not in self.books:
+#       print("借阅失败，图书编号不存在！")
+# 之后没有 return，会继续执行 self.books[book_id] → 直接抛 KeyError！
+# 请12-11缓冲重做这两处（先注释本答案块），正确写法：
+#   if book_id not in self.books:
+#       print("借阅失败，图书编号不存在！")
+#       return          # ← 必须提前返回
+#   self.__current_member.borrow_book(self.books[book_id])
+# 还书同理。另建议：菜单调用借还书前判断 __current_member 是否为None（未登录提示）。
+# 其余评价：ABC抽象方法/普通与VIP多态/json加载/私有属性/Member|None注解均优秀，12.1/12.2的update已重做正确✓
+
+# 【AI复核 12-11】✓ 13.1闭环：借书/还书编号不存在已加return，show_books空列表return、run()登录守卫均已补上，修复到位。
