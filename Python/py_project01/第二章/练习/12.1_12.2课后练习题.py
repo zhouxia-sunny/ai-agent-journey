@@ -38,9 +38,9 @@
 #         return f"姓名: {self.name} | 语文：{self.chinese} | 数学：{self.math} | 英语：{self.english} | 总分：{self.chinese + self.math + self.english}"
 #
 #     def update_score(self, chinese=None, math=None, english=None):
-#         self.chinese = chinese if chinese is None else self.chinese
-#         self.math = math if math is None else self.math
-#         self.english = english if english is None else self.english
+#         self.chinese = chinese if chinese is not None else self.chinese
+#         self.math = math if math is not None else self.math
+#         self.english = english if english is not None else self.english
 #
 #
 # class EduManagement:
@@ -186,8 +186,8 @@
 #         self.price = price
 #         self.num = num
 #     def update_goods(self,price=None,num=None):
-#         self.price = price if price is None else self.price
-#         self.num = num if num is None else self.num
+#         self.price = price if price is not None else self.price
+#         self.num = num if num is not None else self.num
 #     def __str__(self):
 #         return  f"商品名称: {self.name}, 商品价格: {self.price}, 商品数量: {self.num}"
 # class ShoppingCart:
@@ -291,3 +291,16 @@ if __name__ == "__main__":
     print("temp2:",temp2)
 
 
+
+
+# ==================== 【AI批改 12-09｜12.1/12.2 错题·update方法三元表达式写反】 ====================
+# 错因：self.chinese = chinese if chinese is None else self.chinese 逻辑颠倒——
+#   传入新成绩85时走else→self.chinese不变（修改失效）；不传(None)时反而把成绩清成None！
+# 12.2的Goods.update_goods同样问题。请12-10缓冲时段重做这两个方法（先注释本答案块）：
+# 正确写法（三选一）：
+#   if chinese is not None:
+#       self.chinese = chinese
+#   或 self.chinese = self.chinese if chinese is None else chinese
+#   或 self.chinese = chinese if chinese is not None else self.chinese
+# 记忆口诀：判断的是「参数 is not None」才赋值，不是「参数 is None」。
+# 亮点保留：dict[str,Student]存储(O(1)查找)、类型注解+Docstring、ClassTest1类属性共享实验均优秀。
