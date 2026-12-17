@@ -22,7 +22,7 @@ class Player:
         self.gender = gender
         self.hobbies = hobbies
     def __str__(self):
-        return f"姓名:{self.name} 年龄:{self.age} 性别:{self.hobbies} 爱好:{self.gender}"
+        return f"姓名:{self.name} 年龄:{self.age} 性别:{self.gender} 爱好:{self.hobbies}"
 
 
 def write(user:Player,path):
@@ -50,3 +50,8 @@ if __name__ == "__main__":
 
 
 
+
+# 【AI批改 12-11｜小bug】__str__ 中「性别」与「爱好」字段写反了：
+# 当前: return f"姓名:{self.name} 年龄:{self.age} 性别:{self.hobbies} 爱好:{self.gender}"
+# 正确: return f"姓名:{self.name} 年龄:{self.age} 性别:{self.gender} 爱好:{self.hobbies}"
+# 请12-14顺手修正（02与2.1两处）。另：2.1中Player("yxy","18",...)的age传了字符串，建议传int 18。
