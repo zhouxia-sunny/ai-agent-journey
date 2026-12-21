@@ -1,0 +1,9 @@
+{
+    "name": "yxy",
+    "age": "18",
+    "gender": "男",
+    "hobbies": [
+        "reading",
+        "swimming"
+    ]
+}

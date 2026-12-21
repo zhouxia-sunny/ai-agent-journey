@@ -1,0 +1,9 @@
+{
+    "name": "zhou",
+    "age": 16,
+    "gender": "女",
+    "hobbies": [
+        "reading",
+        "swimming"
+    ]
+}
