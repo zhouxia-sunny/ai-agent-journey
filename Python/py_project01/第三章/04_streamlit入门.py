@@ -66,3 +66,15 @@ def on_button_click():
     st.rerun()
 st.button("提交一次",on_click=on_button_click);
 st.write(f"提交次数:{st.session_state.push_count}")
+
+# ===== AI批改 2026-12-17（D14 课后练习·streamlit入门）=====
+# 【结论】通过，无 bug。组件用法全部正确：set_page_config 置于最前；
+#   title/header/subheader、write 文本、image/audio/video/logo 相对路径、
+#   table 字典数据、text_input/radio、以及 session_state 计数器+on_click 回调都对。
+# 【计数器写法点评】用 `if "push_count" not in st.session_state` 初始化防 KeyError，
+#   回调里 `+=1` 后 st.rerun() 触发整段重跑——正好印证今天自测题 Q1 的 rerun 机制，学以致用。
+# 【可选优化（非错误）】
+#   1) `st.button(...);` 行尾分号可去掉（Python 不需要）；
+#   2) 回调里已有状态变更，Streamlit 会自动 rerun，这里的 st.rerun() 可省略；
+#   3) 密码框 st.text_input(type="password") 只做演示，真实场景切勿 write 打印明文密码。
+# 【昨日/本次错题联动】本次无错题；今日自测 Q1/Q2 的 rerun 机制请用本文件计数器加深理解。
