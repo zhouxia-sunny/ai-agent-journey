@@ -57,7 +57,7 @@ class AiPartnerSession(BaseModel):
             self.messages.append({"role": "assistant", "content": full_message})
             return full_message
         except Exception as e:
-            raise Exception("AI回复出错")
+            raise Exception(f"AI回复出错{e}")
     def save_session(self):
         """
         保存会话
@@ -71,7 +71,7 @@ class AiPartnerSession(BaseModel):
             with open(f"sessions/{self.session_id}.json", "w", encoding="utf-8") as f:
                 f.write(self.model_dump_json())
         except Exception as e:
-            raise Exception("保存会话出错",e)
+            raise Exception(f"保存会话出错{e}")
     @classmethod
     def load_session(cls,session_id:str):
         """
@@ -84,7 +84,7 @@ class AiPartnerSession(BaseModel):
                 data = json.load(f)
             return cls(session_id=session_id,**data)
         except Exception as e:
-            raise Exception("加载会话出错",e)
+            raise Exception(f"加载会话出错{e}")
 
     @classmethod
     def del_session(cls,session_id:str)->bool:
@@ -92,15 +92,11 @@ class AiPartnerSession(BaseModel):
         删除会话
         :return:
         """
-        is_deleted=False
-        try:
-            if os.path.exists(f"sessions/{session_id}.json"):
-                os.remove(f"sessions/{session_id}.json")
-                is_deleted=True
-        except Exception as e:
-            raise Exception("删除会话出错",e)
-        finally:
-            return is_deleted
+        path = f"sessions/{session_id}.json"
+        if not os.path.exists(path):
+            return False
+        os.remove(f"sessions/{session_id}.json")
+        return True
 
 
 
