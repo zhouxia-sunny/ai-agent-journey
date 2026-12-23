@@ -1,27 +1,31 @@
-__all__=["Session"]
+__all__ = ["Session"]
 
-import json
 import os
-
-from openai import OpenAI
-from pydantic import BaseModel, Field
 from datetime import datetime
+from pathlib import Path
 
+from pydantic import BaseModel
+
+BASE_DIR = Path(__file__).resolve().parent
+SESSIONS_DIR = BASE_DIR / "Sessions"
 
 
 class Session(BaseModel):
     """
     AI会话
     """
+
     # 使用时间戳生成会话ID
 
     @staticmethod
-    def generate_session_id()->str:
+    def generate_session_id() -> str:
         return datetime.now().strftime("%Y%m%d_%H%M%S")
-    session_id:str=Field(default=None)
-    messages:list[dict[str,str]]=Field(default=[])
+
+    session_id: str | None = None
+    messages: list[dict[str, str]] = []
+
     @property
-    def system_prompt(self)->str:
+    def system_prompt(self) -> str:
         return """
 # 角色定义
 你是一个专门玩猜字谜的AI小助手，只进行字谜互动，不闲聊无关内容，全程纯文本交互，不使用表情符号。
@@ -87,12 +91,15 @@ class Session(BaseModel):
 - 「两座山」= 出
 - 「三日又重逢」= 晶
 """
-    def add_user_message(self,message:str):
-        self.messages.append({"role":"user","content":message})
-    def add_assistant_message(self,message:str):
-        self.messages.append({"role":"assistant","content":message})
+
+    def add_user_message(self, message: str):
+        self.messages.append({"role": "user", "content": message})
+
+    def add_assistant_message(self, message: str):
+        self.messages.append({"role": "assistant", "content": message})
+
     def get_system_message(self):
-        return self.messages.append({"role":"system","content":self.system_prompt})
+        return {"role": "system", "content": self.system_prompt}
 
     def save_session(self):
         """
@@ -100,42 +107,55 @@ class Session(BaseModel):
         :return:
         """
         try:
-            if not os.path.exists("sessions"):
-                os.mkdir("sessions")
-            with open(f"sessions/{self.session_id}.json", "w", encoding="utf-8") as f:
-                json.dump(self,f,ensure_ascii=False, indent=2)
+            if not os.path.exists(SESSIONS_DIR):
+                os.mkdir(SESSIONS_DIR)
+            with open(f"{SESSIONS_DIR}/{self.session_id}.json", "w", encoding="utf-8") as f:
+                f.write(self.model_dump_json(ensure_ascii=False, indent=2))
         except Exception as e:
             raise Exception(f"保存会话出错{e}")
+
     @classmethod
-    def load_session(cls,session_id:str):
+    def load_session(cls, session_id: str):
         """
         加载会话
         :param session_id: 会话ID
         :return: AiPartnerSession
         """
         try:
-            with open(f"sessions/{session_id}.json", "r", encoding="utf-8") as f:
-                data = json.load(f)
-            return cls(session_id=session_id,**data)
+            with open(f"{SESSIONS_DIR}/{session_id}.json", "r", encoding="utf-8") as f:
+                json_content = f.read()
+                session = cls.model_validate_json(json_content)
+                return session
         except Exception as e:
             raise Exception(f"加载会话出错{e}")
 
-    @classmethod
-    def del_session(cls,session_id:str)->bool:
+    @staticmethod
+    def delete_session(session_id: str) -> bool:
         """
         删除会话
         :return:
         """
-        path = f"sessions/{session_id}.json"
+        path = f"{SESSIONS_DIR}/{session_id}.json"
         if not os.path.exists(path):
             return False
-        os.remove(f"sessions/{session_id}.json")
+        os.remove(f"{SESSIONS_DIR}/{session_id}.json")
         return True
-    @classmethod
-    def session_exists(cls,session_id:str)->bool:
+
+    @staticmethod
+    def session_exists(session_id: str) -> bool:
         """
         会话是否存在
         :param session_id: 会话ID
         :return:
         """
-        return os.path.exists(f"sessions/{session_id}.json")
+        return os.path.exists(f"{SESSIONS_DIR}/{session_id}.json")
+
+    @staticmethod
+    def get_session_ids_list() -> list[str]:
+        """
+        获取会话ID列表
+        :return:
+        """
+        if not os.path.exists(SESSIONS_DIR):
+            return []
+        return [f[:-5] for f in os.listdir(SESSIONS_DIR) if f.endswith(".json")]
